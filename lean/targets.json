@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233447-3600-EvenDimensionalHyperbolicScalarAnomaly",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even integer dimension $d\\ge 2$, let $A[H^d]$ be the bulk conformal anomaly coefficient of a conformally coupled free scalar field on hyperbolic space with Dirichlet boundary condition. Let $A[S^d]$ be the bulk conformal anomaly coefficient of the same field on the round sphere in the same zeta regularization. Prove the identity.\n\n$$A[H^d]=\\tfrac12 A[S^d].$$",
+          "title": "The free scalar anomaly on even-dimensional hyperbolic space",
+          "value": "In every positive even dimension, the bulk conformal anomaly coefficient of the Dirichlet conformally coupled free scalar on hyperbolic space equals half of the coefficient for the same field on the round sphere."
+        },
+        "zh": {
+          "statement": "对每个偶数维度 $d\\ge 2$，设 $A[H^d]$ 为双曲空间上满足狄利克雷边界条件的共形耦合自由标量场的体共形异常系数。设 $A[S^d]$ 为同一标量场在圆球面上采用相同的泽塔函数正则化所得的体共形异常系数。证明下式。\n\n$$A[H^d]=\\tfrac12 A[S^d].$$",
+          "title": "偶数维双曲空间上的自由标量场异常",
+          "value": "在每个正偶数维度，双曲空间上满足狄利克雷边界条件的共形耦合自由标量场的体共形异常系数，等于同维圆球面上同一标量场的体共形异常系数的一半。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tatsuma Nishioka",
+          "Yoshiki Sato"
+        ],
+        "locator": "Section Four dot One dot Two, equation Four dot Twenty-five, on printed page Twenty-six.",
+        "path": "README.md",
+        "prior_credit": "Nishioka and Sato state the coefficient identity for even dimensions and give explicit formulas for both coefficients. They cite Rodriguez-Gomez and Russo for the earlier comparison of universal free energies on hyperbolic space and the hemisphere.",
+        "revision": "277d092dcac52cda4550d323b08cf09670b63af0",
+        "sha256": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b"
+      },
+      "state": "preparing",
+      "target_digest": "75a58739f2a159b896ec85159d79d5ba214c85f427b5ef56327f8370864f73f3"
+    }
+  }
 }
