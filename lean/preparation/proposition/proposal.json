@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even integer dimension $d\\ge 2$, let $A[H^d]$ be the bulk conformal anomaly coefficient of a conformally coupled free scalar field on hyperbolic space with Dirichlet boundary condition.",
+      "id": "even-dimension",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d=2m$ with $m\\ge 1$. Define the coefficients $\\beta_{k,2m}$ by the polynomial identity below. The product for $m=1$ is the empty product and equals $1$.\n\n$$\\sum_{k=0}^{m-1}\\beta_{k,2m}x^k = \\prod_{j=0}^{m-2}\\left(x+\\left(j+\\tfrac12\\right)^2\\right).$$",
+      "id": "plancherel-coefficients",
+      "lean_fragment": "    let plancherelPolynomial : Polynomial ℚ :=\n      Finset.prod (Finset.range (m - 1)) fun j =>\n        Polynomial.X + Polynomial.C (((j : ℚ) + 1 / 2) ^ 2)\n    let beta : ℕ → ℚ := fun k => plancherelPolynomial.coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $B_n(x)$ is the Bernoulli polynomial, $B_n=B_n(0)$ with $B_1=-\\tfrac12$,",
+      "id": "bernoulli-convention",
+      "lean_fragment": "Polynomial.eval half (Polynomial.bernoulli (2 * k + 2)) +\n              (2 * (k : ℚ) + 1) * half ^ (2 * k + 2))) +\n        (if m = 1 then half else 0)\n    let hyperbolicAnomaly : ℚ :=\n      normalization / 2 *\n        (Finset.sum (Finset.range m) fun k =>\n          (-1 : ℚ) ^ (k + 1) * beta k / ((k : ℚ) + 1) *\n            (half ^ (2 * k + 2) + (1 - half ^ (2 * k + 1)) * bernoulli (2 * k + 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A[S^{2m}] &= \\frac{(-1)^m}{(2m-1)!}\\sum_{k=0}^{m-1}\\frac{(-1)^k\\beta_{k,2m}}{k+1}\\left[B_{2k+2}\\left(\\tfrac12\\right)+(2k+1)2^{-2k-2}\\right]+\\frac{\\delta_{m,1}}{2},\\\\",
+      "id": "sphere-anomaly",
+      "lean_fragment": "    let normalization : ℚ := (-1 : ℚ) ^ m / (Nat.factorial (2 * m - 1) : ℚ)\n    let sphereAnomaly : ℚ :=\n      normalization *\n        (Finset.sum (Finset.range m) fun k =>\n          (-1 : ℚ) ^ k * beta k / ((k : ℚ) + 1) *\n            (Polynomial.eval half (Polynomial.bernoulli (2 * k + 2)) +\n              (2 * (k : ℚ) + 1) * half ^ (2 * k + 2))) +\n        (if m = 1 then half else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A[H^{2m}] &= \\frac{(-1)^m}{2(2m-1)!}\\sum_{k=0}^{m-1}\\frac{(-1)^{k+1}\\beta_{k,2m}}{k+1}\\left[2^{-2k-2}+(1-2^{-2k-1})B_{2k+2}\\right].",
+      "id": "hyperbolic-anomaly",
+      "lean_fragment": "    let hyperbolicAnomaly : ℚ :=\n      normalization / 2 *\n        (Finset.sum (Finset.range m) fun k =>\n          (-1 : ℚ) ^ (k + 1) * beta k / ((k : ℚ) + 1) *\n            (half ^ (2 * k + 2) + (1 - half ^ (2 * k + 1)) * bernoulli (2 * k + 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A[H^d]=\\tfrac12 A[S^d].$$",
+      "id": "anomaly-equality",
+      "lean_fragment": "hyperbolicAnomaly = sphereAnomaly / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-277d092dcac52cda4550d323b08cf09670b63af0",
+  "reading": {
+    "en": {
+      "contribution": "The target states the comparison in every positive even dimension using the explicit rational formulas. It includes the lowest-dimensional sphere correction and the Dirichlet choice on hyperbolic space.",
+      "credit": "Tatsuma Nishioka and Yoshiki Sato state the coefficient identity and give both explicit anomaly formulas. They credit D. Rodriguez-Gomez and J. G. Russo for the earlier comparison of universal free energies on hyperbolic space and the hemisphere.",
+      "motivation": "The coefficient of the ultraviolet logarithm measures the bulk conformal anomaly. Low-dimensional values suggest a uniform relation between hyperbolic space and the round sphere.",
+      "statement": "For every even integer dimension $d\\ge 2$, let $A[H^d]$ be the bulk conformal anomaly coefficient of a conformally coupled free scalar field on hyperbolic space with Dirichlet boundary condition. Let $A[S^d]$ be the bulk conformal anomaly coefficient of the same field on the round sphere in the same zeta regularization. Prove the identity.\n\n$$A[H^d]=\\tfrac12 A[S^d].$$",
+      "title": "The free scalar anomaly on even-dimensional hyperbolic space"
+    },
+    "zh": {
+      "contribution": "目标采用原文的有理数有限公式，表述所有正偶数维的异常系数等式，并保留二维球面的专门修正及双曲空间的狄利克雷边界条件。",
+      "credit": "Tatsuma Nishioka 与 Yoshiki Sato 提出体共形异常系数恒等式，并给出两侧系数的明确公式。他们将双曲空间与半球普适自由能的较早比较归功于 D. Rodriguez-Gomez 和 J. G. Russo。",
+      "motivation": "紫外对数项的系数刻画体共形异常。原文根据若干低维系数，提出双曲空间与圆球面之间适用于所有正偶数维的系数关系。",
+      "statement": "对每个偶数维度 $d\\ge 2$，设 $A[H^d]$ 为双曲空间上满足狄利克雷边界条件的共形耦合自由标量场的体共形异常系数。设 $A[S^d]$ 为同一标量场在圆球面上采用相同的泽塔函数正则化所得的体共形异常系数。证明下式。\n\n$$A[H^d]=\\tfrac12 A[S^d].$$",
+      "title": "偶数维双曲空间上的自由标量场异常"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233447-3600-EvenDimensionalHyperbolicScalarAnomaly",
+  "review_scope": {
+    "boundary_cases": "The lowest dimension has an empty Plancherel product, one summand in each expression and a distinct one-half sphere correction.",
+    "correspondence": {
+      "conclusion": "The hyperbolic bulk coefficient is half of the corresponding round sphere coefficient in every such dimension.",
+      "correspondence": "The natural parameter is half the geometric dimension and the factorial equals the gamma value at that dimension.",
+      "definitions": "The Plancherel coefficients and the sphere and hyperbolic anomaly formulas supply the two finite rational expressions.",
+      "hypotheses": "The dimension is positive and even, and the hyperbolic conformally coupled free scalar has Dirichlet boundary condition.",
+      "reviewer": "site-review-OTn8eOkf9NWk8JRIb1Khjlq23Wtt9Kz5AtGM-uFs-5I",
+      "scope": "The source states this bulk coefficient comparison separately in its discussion of the relation with the hemisphere.",
+      "source_statement": "Section Four dot One dot Two states the identity for even dimension after giving the computed coefficient values."
+    },
+    "dependencies": "The source gives both finite anomaly expressions and their common Plancherel expansion. Mathlib supplies rational polynomials and the Bernoulli values.",
+    "domains": "The dimension parameter is a positive natural number, and the polynomial coefficients, Bernoulli values and anomalies are rational.",
+    "nonvacuity": "The dimension parameter can equal one, and every denominator appearing in the formulas is positive for every admissible parameter.",
+    "preparer": "site-publication-277d092dcac52cda4550d323b08cf09670b63af0",
+    "reviewer": "site-review-OTn8eOkf9NWk8JRIb1Khjlq23Wtt9Kz5AtGM-uFs-5I",
+    "source_sha256": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b",
+    "target_digest": "75a58739f2a159b896ec85159d79d5ba214c85f427b5ef56327f8370864f73f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tatsuma Nishioka",
+      "Yoshiki Sato"
+    ],
+    "locator": "Section Four dot One dot Two, equation Four dot Twenty-five, on printed page Twenty-six.",
+    "path": "README.md",
+    "prior_credit": "Nishioka and Sato state the coefficient identity for even dimensions and give explicit formulas for both coefficients. They cite Rodriguez-Gomez and Russo for the earlier comparison of universal free energies on hyperbolic space and the hemisphere.",
+    "revision": "277d092dcac52cda4550d323b08cf09670b63af0",
+    "sha256": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b"
+  },
+  "source_digest": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b",
+  "sources": {
+    "README.md": {
+      "sha256": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    let plancherelPolynomial : Polynomial ℚ :=\n      Finset.prod (Finset.range (m - 1)) fun j =>\n        Polynomial.X + Polynomial.C (((j : ℚ) + 1 / 2) ^ 2)\n    let beta : ℕ → ℚ := fun k => plancherelPolynomial.coeff k\n    let half : ℚ := 1 / 2\n    let normalization : ℚ := (-1 : ℚ) ^ m / (Nat.factorial (2 * m - 1) : ℚ)\n    let sphereAnomaly : ℚ :=\n      normalization *\n        (Finset.sum (Finset.range m) fun k =>\n          (-1 : ℚ) ^ k * beta k / ((k : ℚ) + 1) *\n            (Polynomial.eval half (Polynomial.bernoulli (2 * k + 2)) +\n              (2 * (k : ℚ) + 1) * half ^ (2 * k + 2))) +\n        (if m = 1 then half else 0)\n    let hyperbolicAnomaly : ℚ :=\n      normalization / 2 *\n        (Finset.sum (Finset.range m) fun k =>\n          (-1 : ℚ) ^ (k + 1) * beta k / ((k : ℚ) + 1) *\n            (half ^ (2 * k + 2) + (1 - half ^ (2 * k + 1)) * bernoulli (2 * k + 2)))\n    hyperbolicAnomaly = sphereAnomaly / 2\n",
+    "state": "preparing",
+    "target_digest": "75a58739f2a159b896ec85159d79d5ba214c85f427b5ef56327f8370864f73f3"
+  },
+  "target_id": "proposition"
+}
