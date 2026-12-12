@@ -24,6 +24,30 @@
           "value": "在每个正偶数维度，双曲空间上满足狄利克雷边界条件的共形耦合自由标量场的体共形异常系数，等于同维圆球面上同一标量场的体共形异常系数的一半。"
         }
       },
+      "review": {
+        "boundary_cases": "The lowest dimension has an empty Plancherel product, one summand in each expression and a distinct one-half sphere correction.",
+        "correspondence": {
+          "conclusion": "The hyperbolic bulk coefficient is half of the corresponding round sphere coefficient in every such dimension.",
+          "correspondence": "The natural parameter is half the geometric dimension and the factorial equals the gamma value at that dimension.",
+          "definitions": "The Plancherel coefficients and the sphere and hyperbolic anomaly formulas supply the two finite rational expressions.",
+          "hypotheses": "The dimension is positive and even, and the hyperbolic conformally coupled free scalar has Dirichlet boundary condition.",
+          "reviewer": "site-review-OTn8eOkf9NWk8JRIb1Khjlq23Wtt9Kz5AtGM-uFs-5I",
+          "scope": "The source states this bulk coefficient comparison separately in its discussion of the relation with the hemisphere.",
+          "source_statement": "Section Four dot One dot Two states the identity for even dimension after giving the computed coefficient values."
+        },
+        "dependencies": "The source gives both finite anomaly expressions and their common Plancherel expansion. Mathlib supplies rational polynomials and the Bernoulli values.",
+        "domains": "The dimension parameter is a positive natural number, and the polynomial coefficients, Bernoulli values and anomalies are rational.",
+        "evidence": {
+          "audit_sha256": "1bb0def720b0dd9452a743043c4e893c3a5948ff41872cdd244f459bb14d9894",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e565bddd6d2b6f29e813509fcb36f8b67e49aa7c02f361107b6e660c3485f43"
+        },
+        "nonvacuity": "The dimension parameter can equal one, and every denominator appearing in the formulas is positive for every admissible parameter.",
+        "preparer": "site-publication-277d092dcac52cda4550d323b08cf09670b63af0",
+        "reviewer": "site-review-OTn8eOkf9NWk8JRIb1Khjlq23Wtt9Kz5AtGM-uFs-5I",
+        "source_sha256": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b",
+        "target_digest": "75a58739f2a159b896ec85159d79d5ba214c85f427b5ef56327f8370864f73f3"
+      },
       "source": {
         "authors": [
           "Tatsuma Nishioka",
@@ -35,7 +59,7 @@
         "revision": "277d092dcac52cda4550d323b08cf09670b63af0",
         "sha256": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75a58739f2a159b896ec85159d79d5ba214c85f427b5ef56327f8370864f73f3"
     }
   }

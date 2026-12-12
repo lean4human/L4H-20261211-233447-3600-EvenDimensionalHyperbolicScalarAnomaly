@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible natural number represents dimension two, which remains within the claimed equality.",
+      "clause": "even-dimension",
+      "conclusion": "Every dimension in the statement has one Lean instance with the same anomaly comparison.",
+      "definitions": "The hyperbolic coefficient is the bulk anomaly of the conformally coupled free scalar on the Dirichlet branch.",
+      "dependencies": "The Dirichlet branch is fixed by the positive spectral shift in Section Four dot One.",
+      "hypotheses": "The coefficient formula incorporates the boundary choice, and dimension positivity is the sole explicit Lean premise.",
+      "nonvacuity": "The dimension parameter can be one or any larger natural number, so the premise is inhabited.",
+      "quantifiers": "The paper quantifies over every positive even dimension, represented uniquely by twice a positive natural number.",
+      "scope_and_credit": "Nishioka and Sato explicitly state the all-even coefficient comparison in equation Four dot Twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two the product is empty, so its constant coefficient equals one.",
+      "clause": "plancherel-coefficients",
+      "conclusion": "The coefficient of each power is taken from this same polynomial for both anomalies.",
+      "definitions": "The variable denotes the square of the spectral variable and each factor adds the square of a positive half integer.",
+      "dependencies": "Equation Four dot Sixteen gives the product and equation Three dot Ten uses the same coefficients on the sphere.",
+      "hypotheses": "The dimension parameter fixes the product length, and natural indexing starts at zero.",
+      "nonvacuity": "Coefficient extraction is defined at every sum index, including the constant index.",
+      "quantifiers": "For every allowed dimension the Plancherel coefficients range over degrees through one less than the dimension parameter.",
+      "scope_and_credit": "The Plancherel definition supplies the polynomial input to both anomaly formulas in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first summand has Bernoulli index two, including in the lowest dimension.",
+      "clause": "bernoulli-convention",
+      "conclusion": "The rational coefficient definitions preserve the two prescribed types of Bernoulli value.",
+      "definitions": "The Bernoulli numbers are the values at zero of the standard Bernoulli polynomials with first number negative one half.",
+      "dependencies": "The Bernoulli polynomial and number conventions are those underlying the published formulas.",
+      "hypotheses": "The sphere uses the polynomial at one half, and the hyperbolic expression uses the Bernoulli number.",
+      "nonvacuity": "Mathlib supplies rational polynomial and number values at every index used in the finite sums.",
+      "quantifiers": "Each summation uses the Bernoulli index equal to twice the sum index plus two.",
+      "scope_and_credit": "Both types of Bernoulli value occur explicitly in the definitions from Nishioka and Sato.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Kronecker correction adds one half in dimension two and vanishes in all higher even dimensions.",
+      "clause": "sphere-anomaly",
+      "conclusion": "The summand keeps the alternating sign, the Bernoulli value at one half and the inverse power term multiplied by twice the index plus one.",
+      "definitions": "The normalization uses dimension minus one factorial and the sign from half the dimension.",
+      "dependencies": "Equation Three dot Twenty-two gives the coefficient and the preceding equation fixes the negative logarithm convention.",
+      "hypotheses": "The conformally coupled free scalar on the round sphere determines the logarithmic coefficient in the source.",
+      "nonvacuity": "The finite sum is nonempty, and the factorial and summand denominators are positive.",
+      "quantifiers": "The sphere formula sums over all natural indices less than the dimension parameter at every allowed dimension.",
+      "scope_and_credit": "The coefficient in Section Three dot One dot Two enters the right-hand side of the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lowest dimension has the one-term sum with the unit Plancherel polynomial.",
+      "clause": "hyperbolic-anomaly",
+      "conclusion": "The sign is indexed by the successor and the sum inside the bracket is the inverse power plus the factored Bernoulli term.",
+      "definitions": "The signed inverse factorial is divided by two, and powers of one half implement the inverse powers of two.",
+      "dependencies": "Equations Four dot Nineteen, Twenty-two and Twenty-three supply the spectral value at zero and the associated coefficient.",
+      "hypotheses": "The positive spectral shift of one half selects the conformally coupled scalar with Dirichlet boundary condition.",
+      "nonvacuity": "The normalization and each summand denominator are nonzero through the full dimension range.",
+      "quantifiers": "The hyperbolic expression sums over the same indices as the sphere expression in each positive even dimension.",
+      "scope_and_credit": "The coefficient of the hyperbolic bulk anomaly is calculated before the paper compares the finite free energies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension two is included with its empty product and its additional one-half term on the sphere.",
+      "clause": "anomaly-equality",
+      "conclusion": "The hyperbolic coefficient equals the sphere coefficient divided by two, with the source factor and orientation.",
+      "definitions": "The two rational values use the same convention for the coefficient of the negative ultraviolet logarithm.",
+      "dependencies": "The two explicit anomaly formulas use the same Plancherel coefficient definition at each dimension.",
+      "hypotheses": "The paper uses the Dirichlet hyperbolic branch and the same conformally coupled scalar on the round sphere.",
+      "nonvacuity": "The dimension premise is inhabited and the two rational expressions are defined throughout the range.",
+      "quantifiers": "The equality is asserted at every allowed dimension once both coefficients are defined for that dimension.",
+      "scope_and_credit": "Nishioka and Sato formulate this precise coefficient identity after the numerical table in equation Four dot Twenty-five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e565bddd6d2b6f29e813509fcb36f8b67e49aa7c02f361107b6e660c3485f43",
+  "repository": "lean4human/L4H-20261211-233447-3600-EvenDimensionalHyperbolicScalarAnomaly",
+  "reviewer_operation": "site-review-OTn8eOkf9NWk8JRIb1Khjlq23Wtt9Kz5AtGM-uFs-5I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation Four dot Twenty-five explicitly states the all-even-dimensional coefficient equality. The frozen manuscript and Lean target preserve the dimension quantifier, the Dirichlet branch, both anomaly formulas, the common polynomial and Bernoulli conventions, the lowest-dimensional correction and the factor of one half.",
+  "source_digest": "a4b1ff16a97271f6ddae857fca7c5e3a8764adca22e59d213296ab1a72a79c5b",
+  "target_id": "proposition"
+}
